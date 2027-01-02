@@ -1,0 +1,17 @@
+class Solution:
+    def majorityElement2(self, nums):
+        freq = {}
+        result = []
+        major = len(nums) // 3
+
+        for num in nums:
+            if num in freq:
+                freq[num] += 1
+            else:
+                freq[num] = 1
+
+        for num in freq:
+            if freq[num] > major:
+                result.append(num)
+
+        return result
